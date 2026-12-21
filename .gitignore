@@ -97,3 +97,6 @@ compile_commands.json
 .ninja_deps
 .ninja_log
 build.ninja
+
+# Locally generated Doxygen HTML for each project
+/*/doc/html/
