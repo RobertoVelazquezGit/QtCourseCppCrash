@@ -9,6 +9,7 @@ A hands-on C++17 and Qt 6 course using Visual Studio and CMake. Each exercise ha
 | [ConsoleApp](ConsoleApp/README.md) | Compare `qDebug()` with `std::cout` and explore how the Qt event loop affects program execution. |
 | [02OutputStreams](02OutputStreams/README.md) | Compare standard output, errors and logging, then read a first name with `std::cin`. |
 | [03DataTypes](03DataTypes/README.md) | Compare type sizes with `sizeof` and see how C++ converts a negative integer to `unsigned int`. |
+| [05GuessNumberConsole](05GuessNumberConsole/README.md) | Generate a number from 1 to 10 and use a `do-while` loop to guide the player with higher or lower hints. |
 
 ## Run an exercise
 
