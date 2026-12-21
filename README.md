@@ -7,6 +7,8 @@ A hands-on C++17 and Qt 6 course using Visual Studio and CMake. Each exercise ha
 | Project | What you will learn |
 | --- | --- |
 | [ConsoleApp](ConsoleApp/README.md) | Compare `qDebug()` with `std::cout` and explore how the Qt event loop affects program execution. |
+| [02OutputStreams](02OutputStreams/README.md) | Compare standard output, errors and logging, then read a first name with `std::cin`. |
+| [03DataTypes](03DataTypes/README.md) | Compare type sizes with `sizeof` and see how C++ converts a negative integer to `unsigned int`. |
 
 ## Run an exercise
 
@@ -14,4 +16,11 @@ Open the course folder in Visual Studio, select the `Debug-x64` preset and choos
 
 ## Add a project
 
-Register the folder with `add_subdirectory()` in the [root CMakeLists.txt](CMakeLists.txt) and add a row to the table above. Write the project README and source comments in English. Follow the [Doxygen guide](GuideDoxy.md) to set `PROJECT_NAME`, `PROJECT_BRIEF` and `INPUT` in the project's `Doxyfile`.
+Follow this checklist for every new exercise. Write all documentation and source comments in English.
+
+1. Give the exercise its own folder and CMake target. Register it with `add_subdirectory()` in the [root CMakeLists.txt](CMakeLists.txt).
+2. Write a project README that explains the learning goal, how to run the executable and what to expect. Include a sample session when the program reads input.
+3. Document each source file and its functions with Doxygen comments. Use `/// @file` and `/// @brief`, plus `@param` and `@return` where applicable.
+4. Copy an existing exercise's Doxyfile and update `PROJECT_NAME`, `PROJECT_BRIEF` and `INPUT`. Use the README as the main page and set `OUTPUT_DIRECTORY = doc`. See the [Doxygen guide](GuideDoxy.md) for configuration details.
+5. Run `doxygen Doxyfile` in the exercise folder. Open `doc/html/index.html` and check the main page and source documentation.
+6. Add a row to the Projects table above with a link to the exercise README and a summary of what it teaches.
