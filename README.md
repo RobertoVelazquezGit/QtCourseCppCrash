@@ -10,6 +10,7 @@ A hands-on C++17 and Qt 6 course using Visual Studio and CMake. Each exercise ha
 | [02OutputStreams](02OutputStreams/README.md) | Compare standard output, errors and logging, then read a first name with `std::cin`. |
 | [03DataTypes](03DataTypes/README.md) | Compare type sizes with `sizeof` and see how C++ converts a negative integer to `unsigned int`. |
 | [05GuessNumberConsole](05GuessNumberConsole/README.md) | Generate a number from 1 to 10 and use a `do-while` loop to guide the player with higher or lower hints. |
+| [09ClassDeclaration](09ClassDeclaration/README.md) | Declare a Rectangle class, define its methods outside the class and calculate the area using private data. |
 
 ## Run an exercise
 
