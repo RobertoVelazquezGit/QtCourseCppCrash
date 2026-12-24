@@ -11,6 +11,7 @@ A hands-on C++17 and Qt 6 course using Visual Studio and CMake. Each exercise ha
 | [03DataTypes](03DataTypes/README.md) | Compare type sizes with `sizeof` and see how C++ converts a negative integer to `unsigned int`. |
 | [05GuessNumberConsole](05GuessNumberConsole/README.md) | Generate a number from 1 to 10 and use a `do-while` loop to guide the player with higher or lower hints. |
 | [09ClassDeclaration](09ClassDeclaration/README.md) | Declare a Rectangle class, define its methods outside the class and calculate the area using private data. |
+| [10ClassConstructors](10ClassConstructors/README.md) | Compare overloaded constructors and trace how a Box initializes its Rectangle member before the constructor body runs. |
 
 ## Run an exercise
 
