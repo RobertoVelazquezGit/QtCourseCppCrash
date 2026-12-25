@@ -4,6 +4,7 @@ message(STATUS "Project name: ${PROJECT_NAME}")
 message(STATUS "Root project: ${CMAKE_PROJECT_NAME}")
 message(STATUS "Source directory: ${PROJECT_SOURCE_DIR}")
 message(STATUS "Binary directory: ${PROJECT_BINARY_DIR}")
+message(STATUS "Current source directory: ${CMAKE_CURRENT_SOURCE_DIR}")
 
 include(qt.cmake)
 

@@ -89,6 +89,64 @@ In CMake, `PRIVATE` means the target uses a requirement itself without passing i
 
 This exercise produces a standalone executable, so it has no consumers that need to inherit either requirement. If we moved the classes into a reusable library, we could mark its header directory `PUBLIC` so both the library and its consumers could include `Rectangle.h` and `Box.h`.
 
+## Configure and build from PowerShell
+
+Open **Developer PowerShell** with MSVC targeting x64. The course presets use Ninja and leave architecture selection to the calling environment. Run these commands from the course root, where the preset files live.
+
+```powershell
+Set-Location C:\Dev\curso2627\Qt6Udemy\QtCourseCppCrash
+$env:VSCMD_ARG_TGT_ARCH
+cmake --list-presets
+```
+
+Check that the architecture is `x64`. If it is `x86`, CMake may reject the installed 64-bit Qt package. To switch to x64 with this Visual Studio 2022 Community installation, run:
+
+```powershell
+& "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+```
+
+### Configure the course and build only exercise 11
+
+```powershell
+cmake --preset Debug-x64
+cmake --build ./out/build/debug --target 11ClassesMultipleFiles
+```
+
+The first command configures all exercises and prints their CMake status messages. The second builds this executable and its dependencies. Add `--verbose` to the build command to see the commands Ninja runs for pending work.
+
+### Build the entire course
+
+After configuring Debug, omit `--target` to build the default set of targets:
+
+```powershell
+cmake --build ./out/build/debug
+```
+
+Release uses its own build directory. Configure it before the first Release build:
+
+```powershell
+cmake --preset Release-x64
+cmake --build ./out/build/release
+```
+
+If CMake cached the wrong compiler, first correct the shell architecture. With CMake 3.24 or later, the following command recreates the Debug cache and CMake configuration files. This is optional for routine builds.
+
+```powershell
+cmake --fresh --preset Debug-x64
+```
+
+## Why Ninja reports Automatic MOC and UIC
+
+This exercise calls `qt_standard_project_setup()` after finding Qt and before creating the executable. Qt sets `CMAKE_AUTOMOC` and `CMAKE_AUTOUIC` to true if they are undefined. CMake uses these defaults to initialize properties on targets created afterward.
+
+| Tool | Purpose |
+| --- | --- |
+| MOC | Generates C++ meta-object code for classes that use macros such as `Q_OBJECT`. |
+| UIC | Generates C++ headers from Qt Designer forms such as `widget.ui`. |
+| RCC | Compiles Qt resources from `.qrc` files. The setup command does not enable `CMAKE_AUTORCC` automatically. |
+
+Ninja can display `Automatic MOC and UIC for target 11ClassesMultipleFiles` while checking the target. Neither Rectangle nor Box uses `Q_OBJECT`, and the exercise has no forms. The message identifies the automatic processing step and does not imply that either class needs generated Qt code.
+
 ## View CMake status messages in Visual Studio
 
 Open the **QtCourseCppCrash** folder in Visual Studio and select the **Debug-x64** preset.
@@ -96,13 +154,14 @@ Open the **QtCourseCppCrash** folder in Visual Studio and select the **Debug-x64
 1. Open **View > Output** (`Ctrl+Alt+O`).
 2. In **Show output from**, select **CMake**.
 3. Choose **Project > Configure QtCourseCppCrash**. This runs CMake again using the existing cache.
-4. Look for `Project name` in the Output window. The four `message(STATUS ...)` calls immediately after `project()` in this exercise print values like these:
+4. Look for `Project name` in the Output window. The five `message(STATUS ...)` calls immediately after `project()` in this exercise print values like these:
 
 ```text
 -- Project name: 11ClassesMultipleFiles
 -- Root project: QtCourseCppCrash
 -- Source directory: C:/Dev/curso2627/Qt6Udemy/QtCourseCppCrash/11ClassesMultipleFiles
 -- Binary directory: C:/Dev/curso2627/Qt6Udemy/QtCourseCppCrash/out/build/debug/11ClassesMultipleFiles
+-- Current source directory: C:/Dev/curso2627/Qt6Udemy/QtCourseCppCrash/11ClassesMultipleFiles
 ```
 
 The paths depend on your checkout location and active preset. Compare the last two lines to see where the source files live and where CMake places the build files for this exercise.
