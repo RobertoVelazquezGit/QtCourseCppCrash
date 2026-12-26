@@ -13,6 +13,7 @@ A hands-on C++17 and Qt 6 course using Visual Studio and CMake. Each exercise ha
 | [09ClassDeclaration](09ClassDeclaration/README.md) | Declare a Rectangle class, define its methods outside the class and calculate the area using private data. |
 | [10ClassConstructors](10ClassConstructors/README.md) | Compare overloaded constructors and trace how a Box initializes its Rectangle member before the constructor body runs. |
 | [11ClassesMultipleFiles](11ClassesMultipleFiles/README.md) | Split Rectangle and Box into headers and source files and build them together with CMake. |
+| [11GuiIntro](11GuiIntro/README.md) | Add a Qt Widgets project to the course after a wizard error, connect a button by name and enable the Windows console. |
 
 ## Run an exercise
 
